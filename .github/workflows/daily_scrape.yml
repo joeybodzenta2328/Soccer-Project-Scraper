@@ -1,0 +1,34 @@
+name: Daily NCAA Data Scrape
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # Runs automatically every day at 3:00 AM EST (8:00 UTC)
+  workflow_dispatch:      # Gives you a "Run workflow" button to test manually anytime
+
+jobs:
+  run-scraper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write     # Grants GitHub permission to save the updated JSON file
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Execute Scraper
+        run: python scraper.py
+
+      - name: Save and Commit Updated Data
+        run: |
+          git config --global user.name 'Soccer Data Bot'
+          git config --global user.email 'bot@users.noreply.github.com'
+          git add ncaa_data.json
+          git commit -m 'Auto-updated game scores and RPI' || exit 0
+          git push
