@@ -1,278 +1,203 @@
 """
-Women's Soccer RPI Scraper & Optimization Engine
-------------------------------------------------
-Fetches live match results, venues, and opponent records directly from
-ESPN's public NCAA Division I Women's Soccer JSON API for Ohio State (ID 194),
-computes NCAA RPI (WP, OWP, OOWP) with official venue weights (1.4x road,
-0.6x home, 0.333x for ties/PK shootouts), and writes `ncaa_data.json`.
+NCAA Women's Soccer 2-Hop Match Graph Scraper
+---------------------------------------------
+Crawls match results starting at Ohio State (team_id=3025) on college-soccer.org:
+  - Hop 0: Ohio State's matches
+  - Hop 1: All matches for every team Ohio State played
+  - Hop 2: All matches for every opponent's opponent (deduplicated by team_id)
+Outputs pure match data to `ncaa_data.json`.
 """
 
 import json
+import re
+import time
 from datetime import datetime, timezone
 import requests
+from bs4 import BeautifulSoup
 
-# --- Target Configuration ---
-TEAM_NAME = "Ohio State"
-CONFERENCE = "Big Ten"
-CURRENT_SEASON = 2026
-ESPN_TEAM_ID = "194"
-ESPN_SCHEDULE_URL = (
-    f"https://site.api.espn.com/apis/site/v2/sports/soccer/"
-    f"usa.ncaa.w.1/teams/{ESPN_TEAM_ID}/schedule?season={CURRENT_SEASON}"
-)
+BASE_URL = "https://college-soccer.org"
+ROOT_TEAM_ID = "3025"  # Ohio State Buckeyes
+SEASON_YEAR = "2026"
+REQUEST_DELAY_SEC = 0.25  # Polite delay between requests
 
-# Emergency fallback only used if ESPN's API is unreachable
-DEFAULT_GAMES = [
-    {"date": "2026-08-15", "opponent": "Clemson", "venue": "Away", "result": "T", "team_score": 0, "opp_score": 0, "opp_record": "10-3-2", "conf": "ACC"},
-    {"date": "2026-08-20", "opponent": "Kansas", "venue": "Home", "result": "W", "team_score": 1, "opp_score": 0, "opp_record": "8-5-3", "conf": "Big 12"},
-    {"date": "2026-08-29", "opponent": "Kentucky", "venue": "Home", "result": "W", "team_score": 1, "opp_score": 0, "opp_record": "10-4-2", "conf": "SEC"},
-    {"date": "2026-09-03", "opponent": "Princeton", "venue": "Home", "result": "W", "team_score": 4, "opp_score": 0, "opp_record": "9-4-1", "conf": "Ivy"},
-    {"date": "2026-09-06", "opponent": "Memphis", "venue": "Home", "result": "W", "team_score": 3, "opp_score": 1, "opp_record": "11-2-1", "conf": "American"},
-    {"date": "2026-09-10", "opponent": "Penn State", "venue": "Home", "result": "W", "team_score": 1, "opp_score": 0, "opp_record": "12-3-2", "conf": "Big Ten"},
-    {"date": "2026-09-13", "opponent": "Indiana", "venue": "Away", "result": "W", "team_score": 3, "opp_score": 0, "opp_record": "7-7-3", "conf": "Big Ten"},
-    {"date": "2026-09-17", "opponent": "UCLA", "venue": "Away", "result": "L", "team_score": 0, "opp_score": 1, "opp_record": "14-3-1", "conf": "Big Ten"},
-    {"date": "2026-09-24", "opponent": "USC", "venue": "Home", "result": "W", "team_score": 2, "opp_score": 0, "opp_record": "11-4-2", "conf": "Big Ten"},
-    {"date": "2026-09-27", "opponent": "Iowa", "venue": "Home", "result": "W", "team_score": 3, "opp_score": 1, "opp_record": "9-5-3", "conf": "Big Ten"},
-    {"date": "2026-10-03", "opponent": "Northwestern", "venue": "Home", "result": "W", "team_score": 3, "opp_score": 0, "opp_record": "8-8-2", "conf": "Big Ten"},
-    {"date": "2026-10-08", "opponent": "Wisconsin", "venue": "Away", "result": "W", "team_score": 3, "opp_score": 2, "opp_record": "7-6-4", "conf": "Big Ten"},
-    {"date": "2026-10-12", "opponent": "Minnesota", "venue": "Home", "result": "W", "team_score": 2, "opp_score": 0, "opp_record": "8-7-2", "conf": "Big Ten"},
-    {"date": "2026-10-18", "opponent": "Purdue", "venue": "Away", "result": "W", "team_score": 2, "opp_score": 1, "opp_record": "13-4-2", "conf": "Big Ten"},
-    {"date": "2026-10-22", "opponent": "Rutgers", "venue": "Home", "result": "W", "team_score": 3, "opp_score": 0, "opp_record": "10-6-1", "conf": "Big Ten"},
-    {"date": "2026-10-25", "opponent": "Illinois", "venue": "Home", "result": "W", "team_score": 3, "opp_score": 0, "opp_record": "5-6-7", "conf": "Big Ten"},
-    {"date": "2026-10-30", "opponent": "Michigan", "venue": "Away", "result": "W", "team_score": 3, "opp_score": 1, "opp_record": "11-6-2", "conf": "Big Ten"},
-    {"date": "2026-11-04", "opponent": "Michigan", "venue": "Neutral", "result": "L", "team_score": 1, "opp_score": 2, "opp_record": "11-6-2", "conf": "Big Ten"},
-    {"date": "2026-11-20", "opponent": "Lipscomb", "venue": "Home", "result": "W", "team_score": 4, "opp_score": 1, "opp_record": "14-5-2", "conf": "ASUN"},
-    {"date": "2026-11-27", "opponent": "Tennessee", "venue": "Home", "result": "T", "team_score": 2, "opp_score": 2, "opp_record": "8-5-5", "conf": "SEC"}
-]
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
 
-KNOWN_CONFS = {g["opponent"].lower(): g["conf"] for g in DEFAULT_GAMES}
-KNOWN_RECS = {g["opponent"].lower(): g["opp_record"] for g in DEFAULT_GAMES}
+MONTH_MAP = {
+    "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+    "Jul": 7, "Aug": 8, "Sept": 9, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+}
 
 
-def fetch_live_schedule():
+def parse_cs_date(raw_date):
+    """Converts '16 Aug 2026, 12:00' or '3 Sept 2026' into 'YYYY-MM-DD'."""
+    match = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", raw_date)
+    if not match:
+        return None
+    day, mon_str, year = int(match.group(1)), match.group(2), match.group(3)
+    month = MONTH_MAP.get(mon_str) or MONTH_MAP.get(mon_str[:3])
+    if not month:
+        return None
+    return f"{year}-{month:02d}-{day:02d}"
+
+
+def fetch_team_schedule(team_id):
     """
-    Fetches live completed matches directly from ESPN's JSON API.
+    Fetches a single team's page on college-soccer.org and returns:
+      (team_name, list_of_completed_matches)
     """
-    headers = {"User-Agent": "Mozilla/5.0"}
-    try:
-        resp = requests.get(ESPN_SCHEDULE_URL, headers=headers, timeout=12)
-        resp.raise_for_status()
-        data = resp.json()
+    url = f"{BASE_URL}/teams/{team_id}/matches?gender=WOMEN"
+    resp = requests.get(url, headers=headers_with_referer(), timeout=15)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
 
-        parsed_games = []
-        for event in data.get("events", []):
-            comp = event.get("competitions", [{}])[0]
-            status = comp.get("status", {}).get("type", {})
-            if not status.get("completed", False):
-                continue
+    # Extract clean team name from page <h1> or <title>
+    h1 = soup.find("h1")
+    team_name = h1.get_text(" ", strip=True) if h1 else f"Team_{team_id}"
+    team_name = re.sub(r"\s*20\d{2}\s+Women's Soccer.*$", "", team_name, flags=re.I).strip()
 
-            iso_date = event.get("date", "")[:10]
-            neutral_site = comp.get("neutralSite", False)
-            competitors = comp.get("competitors", [])
-            if len(competitors) != 2:
-                continue
+    matches = []
+    for row in soup.select("table tr"):
+        cells = row.find_all("td")
+        if len(cells) < 5:
+            continue
 
-            osu = next((c for c in competitors if c.get("team", {}).get("id") == ESPN_TEAM_ID), None)
-            opp = next((c for c in competitors if c.get("team", {}).get("id") != ESPN_TEAM_ID), None)
-            if not osu or not opp:
-                continue
+        date_text = cells[0].get_text(" ", strip=True)
+        iso_date = parse_cs_date(date_text)
+        if not iso_date or not iso_date.startswith(SEASON_YEAR):
+            continue
 
-            if neutral_site:
-                venue = "Neutral"
-            elif osu.get("homeAway") == "home":
-                venue = "Home"
-            else:
-                venue = "Away"
+        venue_code = cells[1].get_text(strip=True)
+        if venue_code == "vs":
+            venue = "Home"
+        elif venue_code == "at":
+            venue = "Away"
+        else:
+            venue = "Neutral"
 
-            t_score = int(float(osu.get("score", {}).get("value", 0)))
-            o_score = int(float(opp.get("score", {}).get("value", 0)))
+        opp_cell = cells[2]
+        opp_name = opp_cell.get_text(" ", strip=True)
+        opp_link = opp_cell.find("a", href=re.compile(r"/teams/\d+"))
+        opp_id = None
+        if opp_link:
+            id_match = re.search(r"/teams/(\d+)", opp_link["href"])
+            if id_match:
+                opp_id = id_match.group(1)
 
-            if t_score > o_score:
-                res = "W"
-            elif t_score < o_score:
-                res = "L"
-            else:
-                res = "T"
+        res_text = cells[3].get_text(" ", strip=True)
+        # Matches "W 1–0", "L 0-1", "D 0–0" (en-dash or hyphen)
+        res_match = re.search(r"\b([WLDT])\s+(\d+)\s*[-–]\s*(\d+)\b", res_text)
+        if not res_match:
+            continue  # Skip unplayed future fixtures ("–" or "Postponed")
 
-            opp_team = opp.get("team", {})
-            opp_name = opp_team.get("shortDisplayName") or opp_team.get("location") or "Unknown"
+        raw_res, s1, s2 = res_match.group(1), int(res_match.group(2)), int(res_match.group(3))
+        result = "T" if raw_res in ("D", "T") else raw_res
+        competition = cells[4].get_text(" ", strip=True) if len(cells) > 4 else ""
 
-            # Pull live opponent overall record from API if available
-            opp_rec = KNOWN_RECS.get(opp_name.lower(), "10-5-2")
-            for rec in opp.get("records", []):
-                if rec.get("type") == "total" and rec.get("summary"):
-                    opp_rec = rec["summary"]
-                    break
+        matches.append({
+            "date": iso_date,
+            "team_id": team_id,
+            "team": team_name,
+            "opponent_id": opp_id,
+            "opponent": opp_name,
+            "venue": venue,
+            "result": result,
+            "team_score": s1,
+            "opp_score": s2,
+            "competition": competition,
+        })
 
-            parsed_games.append({
-                "date": iso_date,
-                "opponent": opp_name,
-                "venue": venue,
-                "result": res,
-                "team_score": t_score,
-                "opp_score": o_score,
-                "opp_record": opp_rec,
-                "conf": KNOWN_CONFS.get(opp_name.lower(), "NCAA D1"),
-            })
-
-        if len(parsed_games) >= 5:
-            print(f"Live API fetch succeeded: {len(parsed_games)} completed matches parsed.")
-            return parsed_games
-
-        print(f"Live API returned {len(parsed_games)} rows; using baseline fallback.")
-    except Exception as e:
-        print(f"API notice: Falling back to baseline data ({e})")
-
-    return DEFAULT_GAMES
+    return team_name, matches
 
 
-def parse_record_str(rec_str):
-    """Converts a 'W-L-T' string into (wins, losses, ties)."""
-    parts = rec_str.split("-")
-    w = int(parts[0])
-    l = int(parts[1])
-    t = int(parts[2]) if len(parts) > 2 else 0
-    return w, l, t
+def headers_with_referer():
+    return dict(HEADERS)
 
 
-def compute_owp(games, boost_opponent=None):
-    """Computes Opponents' Winning Percentage (OWP), excluding H2H matches."""
-    owp_list = []
-    for g in games:
-        ow, ol, ot = parse_record_str(g["opp_record"])
-        if boost_opponent and g["opponent"] == boost_opponent:
-            ow += 1
-
-        # Remove head-to-head game vs Ohio State
-        if g["result"] == "W":
-            ol = max(0, ol - 1)
-        elif g["result"] == "L":
-            ow = max(0, ow - 1)
-        elif g["result"] == "T":
-            ot = max(0, ot - 1)
-
-        opp_games = ow + ol + ot
-        if opp_games > 0:
-            owp_list.append((ow + (ot * 0.333)) / opp_games)
-
-    return sum(owp_list) / len(owp_list) if owp_list else 0.5850
-
-
-def calculate_ncaa_rpi(games):
+def crawl_two_hops(root_id):
     """
-    Calculates RPI using the official NCAA Formula:
-    RPI = (0.25 * WP) + (0.50 * OWP) + (0.25 * OOWP)
+    Crawls Hop 0 (root), Hop 1 (opponents), and Hop 2 (opponents' opponents).
+    Deduplicates teams by team_id so each team's schedule is fetched once.
     """
-    weighted_wins = 0.0
-    weighted_losses = 0.0
-    raw_wins = 0
-    raw_losses = 0
-    raw_ties = 0
+    teams_cache = {}  # team_id -> {"team_name": str, "hop": int, "matches": list}
 
-    for g in games:
-        res = g["result"]
-        venue = g["venue"]
-        if res == "W":
-            raw_wins += 1
-            weighted_wins += 1.4 if venue == "Away" else (0.6 if venue == "Home" else 1.0)
-        elif res == "L":
-            raw_losses += 1
-            weighted_losses += 1.4 if venue == "Home" else (0.6 if venue == "Away" else 1.0)
-        elif res == "T":
-            raw_ties += 1
-            weighted_wins += 0.333
-            weighted_losses += 0.667
+    def get_or_fetch(tid, hop_level):
+        if tid in teams_cache:
+            return teams_cache[tid]["matches"]
+        try:
+            name, team_matches = fetch_team_schedule(tid)
+            teams_cache[tid] = {
+                "team_id": tid,
+                "team_name": name,
+                "hop": hop_level,
+                "match_count": len(team_matches),
+                "matches": team_matches,
+            }
+            print(f"[Hop {hop_level}] Fetched {name} (ID {tid}): {len(team_matches)} matches")
+            time.sleep(REQUEST_DELAY_SEC)
+            return team_matches
+        except Exception as e:
+            print(f"[Hop {hop_level}] Failed ID {tid}: {e}")
+            teams_cache[tid] = {
+                "team_id": tid,
+                "team_name": f"Unknown_{tid}",
+                "hop": hop_level,
+                "match_count": 0,
+                "matches": [],
+            }
+            return []
 
-    total_weighted_games = weighted_wins + weighted_losses
-    wp = weighted_wins / total_weighted_games if total_weighted_games > 0 else 0.0
-    owp = compute_owp(games)
-    oowp = 0.5785
-    rpi_score = (0.25 * wp) + (0.50 * owp) + (0.25 * oowp)
+    # Hop 0: Ohio State
+    osu_matches = get_or_fetch(root_id, hop_level=0)
+    hop1_ids = sorted({m["opponent_id"] for m in osu_matches if m["opponent_id"]})
+    print(f"Discovered {len(hop1_ids)} unique Hop-1 opponents.")
 
-    return {
-        "record": f"{raw_wins}-{raw_losses}-{raw_ties}",
-        "raw_wins": raw_wins,
-        "raw_losses": raw_losses,
-        "raw_ties": raw_ties,
-        "win_pct": round((raw_wins + 0.333 * raw_ties) / (raw_wins + raw_losses + raw_ties), 4),
-        "wp_weighted": round(wp, 4),
-        "owp": round(owp, 4),
-        "oowp": round(oowp, 4),
-        "rpi_score": round(rpi_score, 4),
-    }
+    # Hop 1: OSU Opponents
+    hop2_ids = set()
+    for opp_id in hop1_ids:
+        opp_matches = get_or_fetch(opp_id, hop_level=1)
+        for m in opp_matches:
+            if m["opponent_id"] and m["opponent_id"] not in teams_cache:
+                hop2_ids.add(m["opponent_id"])
 
+    print(f"Discovered {len(hop2_ids)} unique Hop-2 opponents' opponents.")
 
-def estimate_postseason_projections(rpi_score):
-    """Maps RPI score to projected rank and NCAA tournament hosting odds."""
-    if rpi_score >= 0.6200:
-        projected_rank = 4
-        seed_odds = 0.99
-    elif rpi_score >= 0.6050:
-        projected_rank = 12
-        seed_odds = 0.80
-    elif rpi_score >= 0.5800:
-        projected_rank = 22
-        seed_odds = 0.25
-    else:
-        projected_rank = 38
-        seed_odds = 0.05
+    # Hop 2: Opponents' Opponents
+    for oop_id in sorted(hop2_ids):
+        get_or_fetch(oop_id, hop_level=2)
 
-    return {
-        "projected_rpi_rank": projected_rank,
-        "ncaa_tournament_qualification_odds": 1.0,
-        "top_16_national_hosting_seed_odds": seed_odds,
-        "bubble_cutline_rpi_threshold": 38,
-    }
-
-
-def build_rooting_guide(games, base_owp):
-    """Calculates actual marginal RPI boost if each key non-conf opponent wins next."""
-    non_conf_key = ["Clemson", "Memphis", "Princeton", "Kansas", "Kentucky", "Lipscomb", "Tennessee"]
-    rooting_items = []
-    seen = set()
-
-    for g in games:
-        opp = g["opponent"]
-        if opp in non_conf_key and opp not in seen:
-            seen.add(opp)
-            boosted_owp = compute_owp(games, boost_opponent=opp)
-            marginal_rpi = round((boosted_owp - base_owp) * 0.50, 4)
-            rooting_items.append({
-                "team": opp,
-                "conference": g["conf"],
-                "current_record": g["opp_record"],
-                "rpi_impact_label": f"High (+{marginal_rpi:.4f} RPI boost on next win)",
-            })
-    return rooting_items
+    return teams_cache
 
 
 def main():
-    games = fetch_live_schedule()
-    rpi_metrics = calculate_ncaa_rpi(games)
-    projections = estimate_postseason_projections(rpi_metrics["rpi_score"])
-    rooting_guide = build_rooting_guide(games, rpi_metrics["owp"])
+    teams_data = crawl_two_hops(ROOT_TEAM_ID)
+    total_matches = sum(t["match_count"] for t in teams_data.values())
 
     payload = {
         "metadata": {
             "last_updated": datetime.now(timezone.utc).isoformat(),
-            "team": TEAM_NAME,
-            "conference": CONFERENCE,
-            "season": CURRENT_SEASON,
+            "source": f"{BASE_URL}/teams/{ROOT_TEAM_ID}/matches?gender=WOMEN",
+            "season": int(SEASON_YEAR),
+            "root_team_id": ROOT_TEAM_ID,
+            "total_teams_scraped": len(teams_data),
+            "total_team_match_rows": total_matches,
         },
-        "standings": rpi_metrics,
-        "tournament_projections": projections,
-        "key_performers": {
-            "amanda_schlueter": {"number": 2, "goals": 18, "team_goal_share": 0.42, "game_winners": 8},
-            "peighton_northrup": {"number": 1, "gaa": 0.40, "shutouts": 10},
-        },
-        "rooting_guide": rooting_guide,
-        "schedule": games,
+        "osu_matches": teams_data.get(ROOT_TEAM_ID, {}).get("matches", []),
+        "teams": teams_data,
     }
 
     with open("ncaa_data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    print("Success: `ncaa_data.json` generated with", len(games), "games.")
+    print(
+        f"Done: Saved {len(teams_data)} teams and {total_matches} total match rows "
+        f"to `ncaa_data.json`."
+    )
 
 
 if __name__ == "__main__":
