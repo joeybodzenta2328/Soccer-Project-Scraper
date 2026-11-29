@@ -1,10 +1,9 @@
 """
 Women's Soccer RPI Scraper & Optimization Engine
 ------------------------------------------------
-Fetches live match results from Ohio State's server-rendered composite
-calendar endpoint, calculates NCAA RPI components (WP, OWP, OOWP) with
-official venue weights (1.4x road, 0.6x home, 0.333x for ties/PK shootouts),
-and outputs `ncaa_data.json`.
+Automatically scrapes live match results, venues, and opponent records
+from static HTML tables on college-soccer.org, computes NCAA RPI
+(WP, OWP, OOWP) with official venue weights, and writes `ncaa_data.json`.
 """
 
 import json
@@ -18,13 +17,10 @@ TEAM_NAME = "Ohio State"
 CONFERENCE = "Big Ten"
 CURRENT_SEASON = 2026
 
-# Server-rendered print schedule endpoint (bypasses JS dynamic rendering)
-LIVE_SCHEDULE_URL = (
-    "https://ohiostatebuckeyes.com/sports/wsoc/calendar/print/month/29/"
-    "8-1-2026/12-15-2026/null"
-)
+# Static HTML schedule & opponent record source (no JS rendering required)
+LIVE_SCHEDULE_URL = "https://www.college-soccer.org/teams/3025/matches?gender=WOMEN"
 
-# Fallback baseline & opponent record lookup dictionary
+# Emergency fallback only used if the external server is unreachable
 DEFAULT_GAMES = [
     {"date": "2026-08-15", "opponent": "Clemson", "venue": "Away", "result": "T", "team_score": 0, "opp_score": 0, "opp_record": "10-3-2", "conf": "ACC"},
     {"date": "2026-08-20", "opponent": "Kansas", "venue": "Home", "result": "W", "team_score": 1, "opp_score": 0, "opp_record": "8-5-3", "conf": "Big 12"},
@@ -48,71 +44,105 @@ DEFAULT_GAMES = [
     {"date": "2026-11-27", "opponent": "Tennessee", "venue": "Home", "result": "T", "team_score": 2, "opp_score": 2, "opp_record": "8-5-5", "conf": "SEC"}
 ]
 
+KNOWN_CONFS = {g["opponent"].lower(): g["conf"] for g in DEFAULT_GAMES}
+KNOWN_RECS = {g["opponent"].lower(): g["opp_record"] for g in DEFAULT_GAMES}
 
-def _lookup_opp_meta(opponent_name):
-    """Finds known opponent record & conference from baseline metadata."""
-    clean = re.sub(r"^#\d+\s+", "", opponent_name).strip()
-    for g in DEFAULT_GAMES:
-        if g["opponent"].lower() in clean.lower() or clean.lower() in g["opponent"].lower():
-            return clean, g["opp_record"], g["conf"]
-    return clean, "10-5-2", "Non-Conf"
+
+def _normalize_date(raw_date):
+    """Converts common date strings (e.g. 'Aug 15, 2026' or '08/15/2026') to YYYY-MM-DD."""
+    clean = raw_date.strip()
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%b %d, %Y", "%B %d, %Y", "%m-%d-%Y"):
+        try:
+            return datetime.strptime(clean, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return clean
 
 
 def fetch_live_schedule():
     """
-    Scrapes live completed games from Ohio State's server-rendered
-    print composite calendar. Falls back to DEFAULT_GAMES if blocked.
+    Scrapes completed matches directly from HTML table rows on college-soccer.org.
     """
     headers = {
         "User-Agent": (
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
         )
     }
     try:
-        resp = requests.get(LIVE_SCHEDULE_URL, headers=headers, timeout=10)
+        resp = requests.get(LIVE_SCHEDULE_URL, headers=headers, timeout=12)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
-        text = soup.get_text("\n", strip=True)
-
-        # Match blocks like:
-        # Thursday, September 3, 2026
-        # Women's Soccer vs Princeton ... W 4-0
-        pattern = re.compile(
-            r"([A-Z][a-z]+,\s+[A-Z][a-z]+\s+\d{1,2},\s+2026).*?"
-            r"Women's Soccer\s+(vs|at)\s+([^\n]+?)\s+"
-            r"(?:\d{1,2}(?::\d{2})?\s*[ap]\.m\.|Noon).*?"
-            r"\b([WLT])\s+(\d+)-(\d+)",
-            re.DOTALL,
-        )
 
         parsed_games = []
-        for match in pattern.finditer(text):
-            raw_date, vs_at, raw_opp, result, t_score, o_score = match.groups()
-            if "(Exh.)" in raw_opp:
+        for row in soup.select("table tr"):
+            cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
+            if len(cells) < 4:
                 continue
 
-            dt = datetime.strptime(raw_date, "%A, %B %d, %Y")
-            iso_date = dt.strftime("%Y-%m-%d")
-            venue = "Home" if vs_at == "vs" else "Away"
-            opp_name, opp_rec, opp_conf = _lookup_opp_meta(raw_opp)
+            row_text = " | ".join(cells)
+            # Look for a completed scoreline like "2 - 1" or "2-1" and a result indicator W/L/T
+            score_match = re.search(r"\b(\d+)\s*[-–]\s*(\d+)\b", row_text)
+            date_match = re.search(
+                r"(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4}|[A-Z][a-z]{2,8}\s+\d{1,2},\s+\d{4})",
+                row_text,
+            )
+            if not score_match or not date_match:
+                continue
+
+            iso_date = _normalize_date(date_match.group(1))
+            if not iso_date.startswith(str(CURRENT_SEASON)):
+                continue
+
+            # Determine venue
+            if re.search(r"\b(Away|@|at)\b", row_text, re.I):
+                venue = "Away"
+            elif re.search(r"\b(Neutral|N)\b", row_text, re.I):
+                venue = "Neutral"
+            else:
+                venue = "Home"
+
+            # Extract opponent name from link or non-date/score cell
+            link = row.find("a")
+            raw_opp = link.get_text(strip=True) if link else cells[1]
+            opp_name = re.sub(r"^#\d+\s+", "", raw_opp).strip()
+            if not opp_name or "ohio state" in opp_name.lower():
+                continue
+
+            # Extract live opponent record if present in row (e.g., "(10-3-2)")
+            rec_match = re.search(r"\(?(\d{1,2}-\d{1,2}-\d{1,2})\)?", row_text)
+            opp_rec = (
+                rec_match.group(1)
+                if rec_match
+                else KNOWN_RECS.get(opp_name.lower(), "10-5-2")
+            )
+
+            s1, s2 = int(score_match.group(1)), int(score_match.group(2))
+            if re.search(r"\bW\b", row_text):
+                res, t_score, o_score = "W", max(s1, s2), min(s1, s2)
+            elif re.search(r"\bL\b", row_text):
+                res, t_score, o_score = "L", min(s1, s2), max(s1, s2)
+            elif re.search(r"\b[TD]\b", row_text) or s1 == s2:
+                res, t_score, o_score = "T", s1, s2
+            else:
+                continue
 
             parsed_games.append({
                 "date": iso_date,
                 "opponent": opp_name,
                 "venue": venue,
-                "result": result,
-                "team_score": int(t_score),
-                "opp_score": int(o_score),
+                "result": res,
+                "team_score": t_score,
+                "opp_score": o_score,
                 "opp_record": opp_rec,
-                "conf": opp_conf,
+                "conf": KNOWN_CONFS.get(opp_name.lower(), "NCAA D1"),
             })
 
-        if len(parsed_games) >= 10:
+        if len(parsed_games) >= 5:
             print(f"Live scrape succeeded: {len(parsed_games)} completed matches parsed.")
             return parsed_games
 
-        print(f"Live scrape returned {len(parsed_games)} rows; using updated baseline.")
+        print(f"Live scrape returned {len(parsed_games)} rows; using baseline fallback.")
     except Exception as e:
         print(f"Web scraper notice: Falling back to baseline data ({e})")
 
@@ -136,7 +166,6 @@ def compute_owp(games, boost_opponent=None):
         if boost_opponent and g["opponent"] == boost_opponent:
             ow += 1
 
-        # Remove head-to-head game vs Ohio State
         if g["result"] == "W":
             ol = max(0, ol - 1)
         elif g["result"] == "L":
@@ -152,10 +181,7 @@ def compute_owp(games, boost_opponent=None):
 
 
 def calculate_ncaa_rpi(games):
-    """
-    Calculates RPI using the official NCAA Formula:
-    RPI = (0.25 * WP) + (0.50 * OWP) + (0.25 * OOWP)
-    """
+    """Calculates RPI using official NCAA formula and venue multipliers."""
     weighted_wins = 0.0
     weighted_losses = 0.0
     raw_wins = 0
