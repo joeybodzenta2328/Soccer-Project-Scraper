@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "last_updated": "2026-11-29T22:03:34.682067+00:00",
+    "team": "Ohio State",
+    "conference": "Big Ten",
+    "season": 2026
+  },
+  "standings": {
+    "record": "12-1-1",
+    "raw_wins": 12,
+    "raw_losses": 1,
+    "raw_ties": 1,
+    "win_pct": 0.8809,
+    "wp_weighted": 0.904,
+    "owp": 0.6878,
+    "oowp": 0.572,
+    "rpi_score": 0.7129
+  },
+  "tournament_projections": {
+    "projected_rpi_rank": 6,
+    "ncaa_tournament_qualification_odds": 0.999,
+    "top_16_national_hosting_seed_odds": 0.95,
+    "bubble_cutline_rpi_threshold": 38
+  },
+  "key_performers": {
+    "amanda_schlueter": {
+      "number": 2,
+      "goals": 14,
+      "team_goal_share": 0.48,
+      "game_winners": 7
+    },
+    "peighton_northrup": {
+      "number": 1,
+      "gaa": 0.47,
+      "shutouts": 7
+    }
+  },
+  "rooting_guide": [
+    {
+      "team": "Clemson",
+      "conference": "ACC",
+      "current_record": "10-3-2",
+      "rpi_impact_label": "High (+0.0018 OWP boost on next win)"
+    },
+    {
+      "team": "Memphis",
+      "conference": "American",
+      "current_record": "11-2-1",
+      "rpi_impact_label": "High (+0.0018 OWP boost on next win)"
+    },
+    {
+      "team": "Princeton",
+      "conference": "Ivy",
+      "current_record": "9-4-1",
+      "rpi_impact_label": "High (+0.0018 OWP boost on next win)"
+    },
+    {
+      "team": "Kansas",
+      "conference": "Big 12",
+      "current_record": "8-5-3",
+      "rpi_impact_label": "High (+0.0018 OWP boost on next win)"
+    },
+    {
+      "team": "Kentucky",
+      "conference": "SEC",
+      "current_record": "10-4-2",
+      "rpi_impact_label": "High (+0.0018 OWP boost on next win)"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-08-15",
+      "opponent": "Clemson",
+      "venue": "Away",
+      "result": "T",
+      "team_score": 0,
+      "opp_score": 0,
+      "opp_record": "10-3-2",
+      "conf": "ACC"
+    },
+    {
+      "date": "2026-08-22",
+      "opponent": "Memphis",
+      "venue": "Neutral",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 1,
+      "opp_record": "11-2-1",
+      "conf": "American"
+    },
+    {
+      "date": "2026-08-29",
+      "opponent": "Princeton",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 3,
+      "opp_score": 0,
+      "opp_record": "9-4-1",
+      "conf": "Ivy"
+    },
+    {
+      "date": "2026-09-05",
+      "opponent": "Kansas",
+      "venue": "Away",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 1,
+      "opp_record": "8-5-3",
+      "conf": "Big 12"
+    },
+    {
+      "date": "2026-09-12",
+      "opponent": "Kentucky",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 1,
+      "opp_score": 0,
+      "opp_record": "10-4-2",
+      "conf": "SEC"
+    },
+    {
+      "date": "2026-09-18",
+      "opponent": "Michigan",
+      "venue": "Away",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 1,
+      "opp_record": "8-7-2",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-09-22",
+      "opponent": "Penn State",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 1,
+      "opp_score": 0,
+      "opp_record": "12-3-2",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-09-26",
+      "opponent": "USC",
+      "venue": "Away",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 1,
+      "opp_record": "11-3-2",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-01",
+      "opponent": "UCLA",
+      "venue": "Away",
+      "result": "L",
+      "team_score": 0,
+      "opp_score": 2,
+      "opp_record": "13-2-1",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-05",
+      "opponent": "Wisconsin",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 3,
+      "opp_score": 1,
+      "opp_record": "9-5-2",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-09",
+      "opponent": "Rutgers",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 0,
+      "opp_record": "10-5-1",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-12",
+      "opponent": "Iowa",
+      "venue": "Away",
+      "result": "W",
+      "team_score": 1,
+      "opp_score": 0,
+      "opp_record": "9-4-3",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-15",
+      "opponent": "Minnesota",
+      "venue": "Home",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 0,
+      "opp_record": "8-6-2",
+      "conf": "Big Ten"
+    },
+    {
+      "date": "2026-10-18",
+      "opponent": "Purdue",
+      "venue": "Away",
+      "result": "W",
+      "team_score": 2,
+      "opp_score": 1,
+      "opp_record": "7-8-2",
+      "conf": "Big Ten"
+    }
+  ]
+}
