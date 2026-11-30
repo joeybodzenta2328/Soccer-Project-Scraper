@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "last_updated": "2026-11-29T23:06:58.797675+00:00",
+    "last_updated": "2026-11-30T09:31:07.058060+00:00",
     "source": "https://college-soccer.org/teams/3025/matches?gender=WOMEN",
     "season": 2026,
     "root_team_id": "3025",
     "total_teams_scraped": 151,
-    "total_team_match_rows": 2906
+    "total_team_match_rows": 2914
   },
   "osu_matches": [
     {
@@ -5997,7 +5997,7 @@
       "team_id": "1659",
       "team_name": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 19,
+      "match_count": 12,
       "matches": [
         {
           "date": "2026-08-13",
@@ -6130,83 +6130,6 @@
           "result": "L",
           "team_score": 1,
           "opp_score": 2
-        },
-        {
-          "date": "2026-10-08",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1697",
-          "opponent": "Kansas Jayhawks",
-          "venue": "Home",
-          "result": "L",
-          "team_score": 0,
-          "opp_score": 2
-        },
-        {
-          "date": "2026-10-11",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1732",
-          "opponent": "Baylor Bears",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 2,
-          "opp_score": 3
-        },
-        {
-          "date": "2026-10-16",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "3197",
-          "opponent": "Colorado Buffaloes",
-          "venue": "Home",
-          "result": "L",
-          "team_score": 2,
-          "opp_score": 3
-        },
-        {
-          "date": "2026-10-22",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1658",
-          "opponent": "Iowa State Cyclones",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 1,
-          "opp_score": 0
-        },
-        {
-          "date": "2026-10-25",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2727",
-          "opponent": "Cincinnati Bearcats",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 0,
-          "opp_score": 1
-        },
-        {
-          "date": "2026-10-30",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2861",
-          "opponent": "UCF Knights",
-          "venue": "Home",
-          "result": "T",
-          "team_score": 1,
-          "opp_score": 1
-        },
-        {
-          "date": "2026-11-05",
-          "team_id": "1659",
-          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1804",
-          "opponent": "Utah Utes",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 5,
-          "opp_score": 0
         }
       ]
     },
@@ -6214,7 +6137,7 @@
       "team_id": "1660",
       "team_name": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 16,
+      "match_count": 11,
       "matches": [
         {
           "date": "2026-08-13",
@@ -6336,61 +6259,6 @@
           "result": "T",
           "team_score": 2,
           "opp_score": 2
-        },
-        {
-          "date": "2026-10-10",
-          "team_id": "1660",
-          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1662",
-          "opponent": "Loyola Greyhounds",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 0,
-          "opp_score": 4
-        },
-        {
-          "date": "2026-10-17",
-          "team_id": "1660",
-          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1644",
-          "opponent": "Holy Cross Crusaders",
-          "venue": "Home",
-          "result": "L",
-          "team_score": 2,
-          "opp_score": 4
-        },
-        {
-          "date": "2026-10-24",
-          "team_id": "1660",
-          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
-          "opponent_id": "1835",
-          "opponent": "Colgate Raiders",
-          "venue": "Away",
-          "result": "T",
-          "team_score": 2,
-          "opp_score": 2
-        },
-        {
-          "date": "2026-10-31",
-          "team_id": "1660",
-          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2792",
-          "opponent": "Boston Terriers",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 1,
-          "opp_score": 4
-        },
-        {
-          "date": "2026-11-04",
-          "team_id": "1660",
-          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2142",
-          "opponent": "Lafayette Leopards",
-          "venue": "Home",
-          "result": "T",
-          "team_score": 2,
-          "opp_score": 2
         }
       ]
     },
@@ -6400,28 +6268,6 @@
       "hop": 2,
       "match_count": 19,
       "matches": [
-        {
-          "date": "2026-11-08",
-          "team_id": "1662",
-          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
-          "opponent_id": "1644",
-          "opponent": "Holy Cross Crusaders",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 1,
-          "opp_score": 0
-        },
-        {
-          "date": "2026-11-11",
-          "team_id": "1662",
-          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
-          "opponent_id": "1691",
-          "opponent": "W Won on penalties: Navy Midshipmen",
-          "venue": "Away",
-          "result": "T",
-          "team_score": 1,
-          "opp_score": 1
-        },
         {
           "date": "2026-08-12",
           "team_id": "1662",
@@ -6608,6 +6454,28 @@
           "result": "L",
           "team_score": 1,
           "opp_score": 2
+        },
+        {
+          "date": "2026-11-08",
+          "team_id": "1662",
+          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
+          "opponent_id": "1644",
+          "opponent": "Holy Cross Crusaders",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-11-11",
+          "team_id": "1662",
+          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
+          "opponent_id": "1691",
+          "opponent": "W Won on penalties: Navy Midshipmen",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
         }
       ]
     },
@@ -28187,10 +28055,231 @@
     },
     "2872": {
       "team_id": "2872",
-      "team_name": "Unknown_2872",
+      "team_name": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 0,
-      "matches": []
+      "match_count": 20,
+      "matches": [
+        {
+          "date": "2026-11-12",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2740",
+          "opponent": "# 14 No. 14 in the United Soccer Coaches poll of November 3, 2026 : Virginia Cavaliers",
+          "venue": "Neutral",
+          "result": "L",
+          "team_score": 0,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-20",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "3155",
+          "opponent": "Milwaukee Panthers",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 4,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-11-27",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2706",
+          "opponent": "Mississippi State Bulldogs",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 4,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-08-12",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2263",
+          "opponent": "Samford Bulldogs",
+          "venue": "Home",
+          "result": "T",
+          "team_score": 0,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-08-16",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2989",
+          "opponent": "Penn State Nittany Lions",
+          "venue": "Home",
+          "result": "T",
+          "team_score": 2,
+          "opp_score": 2
+        },
+        {
+          "date": "2026-08-20",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "3213",
+          "opponent": "Nebraska Cornhuskers",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-08-23",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2253",
+          "opponent": "Murray Racers",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 3,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-08-27",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2867",
+          "opponent": "Michigan Wolverines",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-09-03",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2702",
+          "opponent": "Michigan State Spartans",
+          "venue": "Home",
+          "result": "T",
+          "team_score": 2,
+          "opp_score": 2
+        },
+        {
+          "date": "2026-09-06",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2949",
+          "opponent": "IU Indy Jaguars",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 8,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-09-11",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1871",
+          "opponent": "Clemson Tigers",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 2,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-09-18",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1734",
+          "opponent": "Boston Eagles",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 4,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-09-24",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2674",
+          "opponent": "Duke Blue Devils",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-10-02",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2732",
+          "opponent": "North Carolina Tar Heels",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 4
+        },
+        {
+          "date": "2026-10-08",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2740",
+          "opponent": "Virginia Cavaliers",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-10-15",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "2537",
+          "opponent": "Pitt Panthers",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 4,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-10-24",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1654",
+          "opponent": "FSU Seminoles",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 2,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-10-29",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "3036",
+          "opponent": "California Golden Bears",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 2,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-01",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1687",
+          "opponent": "Stanford Cardinal",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 2,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-05",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1699",
+          "opponent": "Miami Hurricanes",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        }
+      ]
     },
     "2873": {
       "team_id": "2873",
