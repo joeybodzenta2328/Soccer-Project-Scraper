@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "last_updated": "2026-11-30T09:31:07.058060+00:00",
+    "last_updated": "2026-12-01T10:39:06.486450+00:00",
     "source": "https://college-soccer.org/teams/3025/matches?gender=WOMEN",
     "season": 2026,
     "root_team_id": "3025",
     "total_teams_scraped": 151,
-    "total_team_match_rows": 2914
+    "total_team_match_rows": 2935
   },
   "osu_matches": [
     {
@@ -29,6 +29,17 @@
       "result": "T",
       "team_score": 2,
       "opp_score": 2
+    },
+    {
+      "date": "2026-11-30",
+      "team_id": "3025",
+      "team": "Ohio State Buckeyes ( The Ohio State University ) Women's Soccer Schedule & Results",
+      "opponent_id": "2850",
+      "opponent": "# 16 No. 16 in the United Soccer Coaches poll of November 3, 2026 : Purdue Boilermakers",
+      "venue": "Home",
+      "result": "L",
+      "team_score": 3,
+      "opp_score": 4
     },
     {
       "date": "2026-08-16",
@@ -234,7 +245,7 @@
       "team_id": "3025",
       "team_name": "Ohio State Buckeyes ( The Ohio State University ) Women's Soccer Schedule & Results",
       "hop": 0,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-20",
@@ -257,6 +268,17 @@
           "result": "T",
           "team_score": 2,
           "opp_score": 2
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "3025",
+          "team": "Ohio State Buckeyes ( The Ohio State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2850",
+          "opponent": "# 16 No. 16 in the United Soccer Coaches poll of November 3, 2026 : Purdue Boilermakers",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 3,
+          "opp_score": 4
         },
         {
           "date": "2026-08-16",
@@ -863,7 +885,7 @@
       "team_id": "1697",
       "team_name": "Kansas Jayhawks ( University of Kansas ) Women's Soccer Schedule & Results",
       "hop": 1,
-      "match_count": 22,
+      "match_count": 23,
       "matches": [
         {
           "date": "2026-11-20",
@@ -886,6 +908,17 @@
           "result": "T",
           "team_score": 2,
           "opp_score": 2
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "1697",
+          "team": "Kansas Jayhawks ( University of Kansas ) Women's Soccer Schedule & Results",
+          "opponent_id": "2702",
+          "opponent": "# 5 No. 5 in the United Soccer Coaches poll of November 3, 2026 : Michigan State Spartans",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 5,
+          "opp_score": 4
         },
         {
           "date": "2026-08-12",
@@ -2437,7 +2470,7 @@
       "team_id": "2850",
       "team_name": "Purdue Boilermakers ( Purdue University ) Women's Soccer Schedule & Results",
       "hop": 1,
-      "match_count": 24,
+      "match_count": 25,
       "matches": [
         {
           "date": "2026-11-20",
@@ -2460,6 +2493,17 @@
           "result": "W",
           "team_score": 3,
           "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2850",
+          "team": "Purdue Boilermakers ( Purdue University ) Women's Soccer Schedule & Results",
+          "opponent_id": "3025",
+          "opponent": "# 3 No. 3 in the United Soccer Coaches poll of November 3, 2026 : Ohio State Buckeyes",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 4,
+          "opp_score": 3
         },
         {
           "date": "2026-08-13",
@@ -5574,7 +5618,7 @@
       "team_id": "1654",
       "team_name": "FSU Seminoles ( Florida State University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 18,
+      "match_count": 19,
       "matches": [
         {
           "date": "2026-11-08",
@@ -5608,6 +5652,17 @@
           "result": "T",
           "team_score": 1,
           "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "1654",
+          "team": "FSU Seminoles ( Florida State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2743",
+          "opponent": "# 1 No. 1 in the United Soccer Coaches poll of November 3, 2026 : Vanderbilt Commodores",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 3
         },
         {
           "date": "2026-08-13",
@@ -5997,7 +6052,7 @@
       "team_id": "1659",
       "team_name": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 12,
+      "match_count": 19,
       "matches": [
         {
           "date": "2026-08-13",
@@ -6130,6 +6185,83 @@
           "result": "L",
           "team_score": 1,
           "opp_score": 2
+        },
+        {
+          "date": "2026-10-08",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1697",
+          "opponent": "Kansas Jayhawks",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 0,
+          "opp_score": 2
+        },
+        {
+          "date": "2026-10-11",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1732",
+          "opponent": "Baylor Bears",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 2,
+          "opp_score": 3
+        },
+        {
+          "date": "2026-10-16",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "3197",
+          "opponent": "Colorado Buffaloes",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 2,
+          "opp_score": 3
+        },
+        {
+          "date": "2026-10-22",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1658",
+          "opponent": "Iowa State Cyclones",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-10-25",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2727",
+          "opponent": "Cincinnati Bearcats",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 0,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-10-30",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2861",
+          "opponent": "UCF Knights",
+          "venue": "Home",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-05",
+          "team_id": "1659",
+          "team": "Kansas State Wildcats ( Kansas State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1804",
+          "opponent": "Utah Utes",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 5,
+          "opp_score": 0
         }
       ]
     },
@@ -6137,7 +6269,7 @@
       "team_id": "1660",
       "team_name": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 11,
+      "match_count": 16,
       "matches": [
         {
           "date": "2026-08-13",
@@ -6259,6 +6391,61 @@
           "result": "T",
           "team_score": 2,
           "opp_score": 2
+        },
+        {
+          "date": "2026-10-10",
+          "team_id": "1660",
+          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1662",
+          "opponent": "Loyola Greyhounds",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 0,
+          "opp_score": 4
+        },
+        {
+          "date": "2026-10-17",
+          "team_id": "1660",
+          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1644",
+          "opponent": "Holy Cross Crusaders",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 2,
+          "opp_score": 4
+        },
+        {
+          "date": "2026-10-24",
+          "team_id": "1660",
+          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1835",
+          "opponent": "Colgate Raiders",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 2,
+          "opp_score": 2
+        },
+        {
+          "date": "2026-10-31",
+          "team_id": "1660",
+          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2792",
+          "opponent": "Boston Terriers",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 4
+        },
+        {
+          "date": "2026-11-04",
+          "team_id": "1660",
+          "team": "Lehigh Mountain Hawks ( Lehigh University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2142",
+          "opponent": "Lafayette Leopards",
+          "venue": "Home",
+          "result": "T",
+          "team_score": 2,
+          "opp_score": 2
         }
       ]
     },
@@ -6268,6 +6455,28 @@
       "hop": 2,
       "match_count": 19,
       "matches": [
+        {
+          "date": "2026-11-08",
+          "team_id": "1662",
+          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
+          "opponent_id": "1644",
+          "opponent": "Holy Cross Crusaders",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-11-11",
+          "team_id": "1662",
+          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
+          "opponent_id": "1691",
+          "opponent": "W Won on penalties: Navy Midshipmen",
+          "venue": "Away",
+          "result": "T",
+          "team_score": 1,
+          "opp_score": 1
+        },
         {
           "date": "2026-08-12",
           "team_id": "1662",
@@ -6454,28 +6663,6 @@
           "result": "L",
           "team_score": 1,
           "opp_score": 2
-        },
-        {
-          "date": "2026-11-08",
-          "team_id": "1662",
-          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
-          "opponent_id": "1644",
-          "opponent": "Holy Cross Crusaders",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 1,
-          "opp_score": 0
-        },
-        {
-          "date": "2026-11-11",
-          "team_id": "1662",
-          "team": "Loyola Greyhounds ( Loyola University Maryland ) Women's Soccer Schedule & Results",
-          "opponent_id": "1691",
-          "opponent": "W Won on penalties: Navy Midshipmen",
-          "venue": "Away",
-          "result": "T",
-          "team_score": 1,
-          "opp_score": 1
         }
       ]
     },
@@ -7623,7 +7810,7 @@
       "team_id": "1687",
       "team_name": "Stanford Cardinal ( Stanford University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-20",
@@ -7646,6 +7833,17 @@
           "result": "W",
           "team_score": 1,
           "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "1687",
+          "team": "Stanford Cardinal ( Stanford University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2732",
+          "opponent": "# 2 No. 2 in the United Soccer Coaches poll of November 3, 2026 : North Carolina Tar Heels",
+          "venue": "Away",
+          "result": "W",
+          "team_score": 3,
+          "opp_score": 1
         },
         {
           "date": "2026-08-16",
@@ -10856,7 +11054,7 @@
       "team_id": "1732",
       "team_name": "Baylor Bears ( Baylor University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 24,
+      "match_count": 25,
       "matches": [
         {
           "date": "2026-11-20",
@@ -10878,6 +11076,17 @@
           "venue": "Home",
           "result": "W",
           "team_score": 2,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "1732",
+          "team": "Baylor Bears ( Baylor University ) Women's Soccer Schedule & Results",
+          "opponent_id": "3197",
+          "opponent": "# 18 No. 18 in the United Soccer Coaches poll of November 3, 2026 : Colorado Buffaloes",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 3,
           "opp_score": 1
         },
         {
@@ -12463,7 +12672,7 @@
       "team_id": "1817",
       "team_name": "Utah State Aggies ( Utah State University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 23,
+      "match_count": 24,
       "matches": [
         {
           "date": "2026-11-20",
@@ -12486,6 +12695,17 @@
           "result": "W",
           "team_score": 1,
           "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "1817",
+          "team": "Utah State Aggies ( Utah State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2872",
+          "opponent": "# 6 No. 6 in the United Soccer Coaches poll of November 3, 2026 : Notre Dame Fighting Irish",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 5
         },
         {
           "date": "2026-08-12",
@@ -15229,7 +15449,7 @@
       "team_id": "2370",
       "team_name": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 13,
       "matches": [
         {
           "date": "2026-08-13",
@@ -15372,83 +15592,6 @@
           "venue": "Away",
           "result": "L",
           "team_score": 0,
-          "opp_score": 5
-        },
-        {
-          "date": "2026-10-11",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2487",
-          "opponent": "Citadel Bulldogs",
-          "venue": "Home",
-          "result": "L",
-          "team_score": 1,
-          "opp_score": 4
-        },
-        {
-          "date": "2026-10-15",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "3081",
-          "opponent": "VMI Keydets",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 2,
-          "opp_score": 0
-        },
-        {
-          "date": "2026-10-23",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2201",
-          "opponent": "Mercer Bears",
-          "venue": "Home",
-          "result": "T",
-          "team_score": 2,
-          "opp_score": 2
-        },
-        {
-          "date": "2026-10-29",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "3200",
-          "opponent": "Tennessee Tech Golden Eagles",
-          "venue": "Home",
-          "result": "L",
-          "team_score": 0,
-          "opp_score": 1
-        },
-        {
-          "date": "2026-11-01",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2068",
-          "opponent": "Furman Paladins",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 1,
-          "opp_score": 2
-        },
-        {
-          "date": "2026-11-06",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2487",
-          "opponent": "Citadel Bulldogs",
-          "venue": "Away",
-          "result": "W",
-          "team_score": 4,
-          "opp_score": 3
-        },
-        {
-          "date": "2026-11-08",
-          "team_id": "2370",
-          "team": "WCU Catamounts ( Western Carolina University ) Women's Soccer Schedule & Results",
-          "opponent_id": "2263",
-          "opponent": "Samford Bulldogs",
-          "venue": "Away",
-          "result": "L",
-          "team_score": 1,
           "opp_score": 5
         }
       ]
@@ -17789,7 +17932,7 @@
       "team_id": "2674",
       "team_name": "Duke Blue Devils ( Duke University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-08",
@@ -17831,6 +17974,17 @@
           "opponent_id": "2867",
           "opponent": "Michigan Wolverines",
           "venue": "Neutral",
+          "result": "W",
+          "team_score": 1,
+          "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2674",
+          "team": "Duke Blue Devils ( Duke University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2740",
+          "opponent": "# 14 No. 14 in the United Soccer Coaches poll of November 3, 2026 : Virginia Cavaliers",
+          "venue": "Away",
           "result": "W",
           "team_score": 1,
           "opp_score": 0
@@ -19731,7 +19885,7 @@
       "team_id": "2702",
       "team_name": "Michigan State Spartans ( Michigan State University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 23,
+      "match_count": 24,
       "matches": [
         {
           "date": "2026-11-21",
@@ -19754,6 +19908,17 @@
           "result": "W",
           "team_score": 6,
           "opp_score": 2
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2702",
+          "team": "Michigan State Spartans ( Michigan State University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1697",
+          "opponent": "# 18 No. 18 in the United Soccer Coaches poll of November 3, 2026 : Kansas Jayhawks",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 4,
+          "opp_score": 5
         },
         {
           "date": "2026-08-12",
@@ -21489,7 +21654,7 @@
       "team_id": "2732",
       "team_name": "North Carolina Tar Heels ( University of North Carolina at Chapel Hill ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 21,
+      "match_count": 22,
       "matches": [
         {
           "date": "2026-11-12",
@@ -21534,6 +21699,17 @@
           "result": "W",
           "team_score": 3,
           "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2732",
+          "team": "North Carolina Tar Heels ( University of North Carolina at Chapel Hill ) Women's Soccer Schedule & Results",
+          "opponent_id": "1687",
+          "opponent": "# 17 No. 17 in the United Soccer Coaches poll of November 3, 2026 : Stanford Cardinal",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 3
         },
         {
           "date": "2026-08-13",
@@ -21728,7 +21904,7 @@
       "team_id": "2733",
       "team_name": "Texas Tech Red Raiders ( Texas Tech University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 24,
+      "match_count": 25,
       "matches": [
         {
           "date": "2026-11-20",
@@ -21751,6 +21927,17 @@
           "result": "W",
           "team_score": 2,
           "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2733",
+          "team": "Texas Tech Red Raiders ( Texas Tech University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2745",
+          "opponent": "# 4 No. 4 in the United Soccer Coaches poll of November 3, 2026 : Wake Forest Demon Deacons",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 2
         },
         {
           "date": "2026-08-13",
@@ -22434,7 +22621,7 @@
       "team_id": "2740",
       "team_name": "Virginia Cavaliers ( University of Virginia ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 21,
+      "match_count": 22,
       "matches": [
         {
           "date": "2026-11-08",
@@ -22490,6 +22677,17 @@
           "result": "W",
           "team_score": 1,
           "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2740",
+          "team": "Virginia Cavaliers ( University of Virginia ) Women's Soccer Schedule & Results",
+          "opponent_id": "2674",
+          "opponent": "# 15 No. 15 in the United Soccer Coaches poll of November 3, 2026 : Duke Blue Devils",
+          "venue": "Home",
+          "result": "L",
+          "team_score": 0,
+          "opp_score": 1
         },
         {
           "date": "2026-08-12",
@@ -23184,7 +23382,7 @@
       "team_id": "2743",
       "team_name": "Vanderbilt Commodores ( Vanderbilt University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-20",
@@ -23206,6 +23404,17 @@
           "venue": "Home",
           "result": "W",
           "team_score": 2,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2743",
+          "team": "Vanderbilt Commodores ( Vanderbilt University ) Women's Soccer Schedule & Results",
+          "opponent_id": "1654",
+          "opponent": "# 10 No. 10 in the United Soccer Coaches poll of November 3, 2026 : FSU Seminoles",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 3,
           "opp_score": 1
         },
         {
@@ -23412,7 +23621,7 @@
       "team_id": "2745",
       "team_name": "Wake Forest Demon Deacons ( Wake Forest University ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-08",
@@ -23431,7 +23640,7 @@
           "team": "Wake Forest Demon Deacons ( Wake Forest University ) Women's Soccer Schedule & Results",
           "opponent_id": "2792",
           "opponent": "Boston Terriers",
-          "venue": "Neutral",
+          "venue": "Home",
           "result": "W",
           "team_score": 4,
           "opp_score": 1
@@ -23445,6 +23654,17 @@
           "venue": "Home",
           "result": "W",
           "team_score": 3,
+          "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2745",
+          "team": "Wake Forest Demon Deacons ( Wake Forest University ) Women's Soccer Schedule & Results",
+          "opponent_id": "2733",
+          "opponent": "# 7 No. 7 in the United Soccer Coaches poll of November 3, 2026 : Texas Tech Red Raiders",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 2,
           "opp_score": 1
         },
         {
@@ -28057,7 +28277,7 @@
       "team_id": "2872",
       "team_name": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 20,
+      "match_count": 21,
       "matches": [
         {
           "date": "2026-11-12",
@@ -28091,6 +28311,17 @@
           "result": "W",
           "team_score": 4,
           "opp_score": 0
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "2872",
+          "team": "Notre Dame Fighting Irish ( University of Notre Dame ) Women's Soccer Schedule & Results",
+          "opponent_id": "1817",
+          "opponent": "# 22 No. 22 in the United Soccer Coaches poll of November 3, 2026 : Utah State Aggies",
+          "venue": "Home",
+          "result": "W",
+          "team_score": 5,
+          "opp_score": 1
         },
         {
           "date": "2026-08-12",
@@ -31889,7 +32120,7 @@
       "team_id": "3197",
       "team_name": "Colorado Buffaloes ( University of Colorado Boulder ) Women's Soccer Schedule & Results",
       "hop": 2,
-      "match_count": 23,
+      "match_count": 24,
       "matches": [
         {
           "date": "2026-11-20",
@@ -31912,6 +32143,17 @@
           "result": "W",
           "team_score": 2,
           "opp_score": 1
+        },
+        {
+          "date": "2026-11-30",
+          "team_id": "3197",
+          "team": "Colorado Buffaloes ( University of Colorado Boulder ) Women's Soccer Schedule & Results",
+          "opponent_id": "1732",
+          "opponent": "# 8 No. 8 in the United Soccer Coaches poll of November 3, 2026 : Baylor Bears",
+          "venue": "Away",
+          "result": "L",
+          "team_score": 1,
+          "opp_score": 3
         },
         {
           "date": "2026-08-12",
