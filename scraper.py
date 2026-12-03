@@ -2,13 +2,15 @@
 NCAA Women's Soccer 2-Hop Match Graph Scraper
 ---------------------------------------------
 Crawls match results starting at Ohio State (team_id=3025) on college-soccer.org:
-  - Hop 0: Ohio State's matches
-  - Hop 1: All matches for every team Ohio State played
-  - Hop 2: All matches for every opponent's opponent (deduplicated by team_id)
-Outputs pure match data to `ncaa_data.json`.
+- Auto-detects whether 2027 matches have started; otherwise stays on 2026
+- Hop 0: Ohio State's matches
+- Hop 1: All matches for every team Ohio State played
+- Hop 2: All matches for every opponent's opponent (deduplicated by team_id)
+- Refuses to overwrite `ncaa_data.json` if 0 or partial matches are returned
 """
 
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -17,7 +19,8 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://college-soccer.org"
 ROOT_TEAM_ID = "3025"  # Ohio State Buckeyes
-SEASON_YEAR = "2026"
+PRIMARY_SEASON = "2026"
+NEXT_SEASON = "2027"
 REQUEST_DELAY_SEC = 0.25  # Polite delay between requests
 
 HEADERS = {
@@ -34,6 +37,10 @@ MONTH_MAP = {
 }
 
 
+def headers_with_referer():
+    return dict(HEADERS)
+
+
 def parse_cs_date(raw_date):
     """Converts '16 Aug 2026, 12:00' or '3 Sept 2026' into 'YYYY-MM-DD'."""
     match = re.search(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", raw_date)
@@ -46,16 +53,8 @@ def parse_cs_date(raw_date):
     return f"{year}-{month:02d}-{day:02d}"
 
 
-def fetch_team_schedule(team_id):
-    """
-    Fetches a single team's page on college-soccer.org and parses match rows
-    from semantic containers/links (works without <table> tags).
-    """
-    url = f"{BASE_URL}/teams/{team_id}/matches?gender=WOMEN"
-    resp = requests.get(url, headers=headers_with_referer(), timeout=15)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-
+def _parse_matches_from_soup(soup, team_id, target_year):
+    """Parses completed matches for `target_year` from semantic containers/links."""
     h1 = soup.find("h1")
     team_name = h1.get_text(" ", strip=True) if h1 else f"Team_{team_id}"
     team_name = re.sub(r"\s*20\d{2}\s+Women's Soccer.*$", "", team_name, flags=re.I).strip()
@@ -63,18 +62,18 @@ def fetch_team_schedule(team_id):
     matches = []
     seen_keys = set()
 
-    # Scan any row-like container (tr, li, div, a) that contains a 2026 date and a score
+    # Scan any row-like container (tr, li, div, a) that contains a target_year date and a score
     for el in soup.find_all(["tr", "li", "div", "a"]):
         # Skip huge wrapper containers that hold multiple games
         if len(el.find_all("a", href=re.compile(r"/teams/\d+"))) > 2:
             continue
 
         row_text = el.get_text(" ", strip=True)
-        if SEASON_YEAR not in row_text or len(row_text) > 350:
+        if target_year not in row_text or len(row_text) > 350:
             continue
 
         iso_date = parse_cs_date(row_text)
-        if not iso_date or not iso_date.startswith(SEASON_YEAR):
+        if not iso_date or not iso_date.startswith(target_year):
             continue
 
         # Match "W 1–0", "L 0–1", "D 0–0" (en-dash or hyphen)
@@ -125,11 +124,40 @@ def fetch_team_schedule(team_id):
     return team_name, matches
 
 
-def headers_with_referer():
-    return dict(HEADERS)
+def fetch_team_schedule(team_id, target_year):
+    """
+    Fetches a team's schedule for `target_year`. Tries the default URL first,
+    then falls back to `?gender=WOMEN&season={target_year}` if needed.
+    """
+    urls = [
+        f"{BASE_URL}/teams/{team_id}/matches?gender=WOMEN",
+        f"{BASE_URL}/teams/{team_id}/matches?gender=WOMEN&season={target_year}",
+    ]
+    team_name = f"Team_{team_id}"
+    for url in urls:
+        resp = requests.get(url, headers=headers_with_referer(), timeout=15)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        team_name, matches = _parse_matches_from_soup(soup, team_id, target_year)
+        if matches:
+            return team_name, matches
+    return team_name, []
 
 
-def crawl_two_hops(root_id):
+def detect_active_season(root_id):
+    """
+    Switches to 2027 once at least 1 completed 2027 match is posted for Ohio State;
+    otherwise stays locked on 2026.
+    """
+    _, next_matches = fetch_team_schedule(root_id, NEXT_SEASON)
+    if len(next_matches) >= 1:
+        print(f"Detected {len(next_matches)} completed {NEXT_SEASON} matches — switching to {NEXT_SEASON}.")
+        return NEXT_SEASON
+    print(f"No {NEXT_SEASON} matches live yet — staying on {PRIMARY_SEASON} season.")
+    return PRIMARY_SEASON
+
+
+def crawl_two_hops(root_id, target_year):
     """
     Crawls Hop 0 (root), Hop 1 (opponents), and Hop 2 (opponents' opponents).
     Deduplicates teams by team_id so each team's schedule is fetched once.
@@ -140,7 +168,7 @@ def crawl_two_hops(root_id):
         if tid in teams_cache:
             return teams_cache[tid]["matches"]
         try:
-            name, team_matches = fetch_team_schedule(tid)
+            name, team_matches = fetch_team_schedule(tid, target_year)
             teams_cache[tid] = {
                 "team_id": tid,
                 "team_name": name,
@@ -185,19 +213,44 @@ def crawl_two_hops(root_id):
 
 
 def main():
-    teams_data = crawl_two_hops(ROOT_TEAM_ID)
+    active_season = detect_active_season(ROOT_TEAM_ID)
+    teams_data = crawl_two_hops(ROOT_TEAM_ID, active_season)
     total_matches = sum(t["match_count"] for t in teams_data.values())
+    osu_matches = teams_data.get(ROOT_TEAM_ID, {}).get("matches", [])
+
+    # Guardrail 1: never overwrite existing ncaa_data.json with an empty scrape
+    if len(osu_matches) == 0 or total_matches == 0:
+        print(
+            f"Guardrail triggered: 0 matches parsed for {active_season}. "
+            "Preserving existing `ncaa_data.json` untouched."
+        )
+        return
+
+    # Guardrail 2: never downgrade a fuller 2026 dataset already saved on disk
+    if active_season == PRIMARY_SEASON and os.path.exists("ncaa_data.json"):
+        try:
+            with open("ncaa_data.json", "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            existing_rows = existing.get("metadata", {}).get("total_team_match_rows", 0)
+            if total_matches < existing_rows:
+                print(
+                    f"Guardrail triggered: scraped {total_matches} rows vs {existing_rows} already saved "
+                    f"for {PRIMARY_SEASON}. Keeping existing `ncaa_data.json`."
+                )
+                return
+        except Exception:
+            pass
 
     payload = {
         "metadata": {
             "last_updated": datetime.now(timezone.utc).isoformat(),
             "source": f"{BASE_URL}/teams/{ROOT_TEAM_ID}/matches?gender=WOMEN",
-            "season": int(SEASON_YEAR),
+            "season": int(active_season),
             "root_team_id": ROOT_TEAM_ID,
             "total_teams_scraped": len(teams_data),
             "total_team_match_rows": total_matches,
         },
-        "osu_matches": teams_data.get(ROOT_TEAM_ID, {}).get("matches", []),
+        "osu_matches": osu_matches,
         "teams": teams_data,
     }
 
@@ -206,7 +259,7 @@ def main():
 
     print(
         f"Done: Saved {len(teams_data)} teams and {total_matches} total match rows "
-        f"to `ncaa_data.json`."
+        f"({active_season}) to `ncaa_data.json`."
     )
 
 
